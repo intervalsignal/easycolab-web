@@ -132,6 +132,29 @@ cd easycolab
 
 ---
 
+### Web 平台（本地 / Docker / 个人服务器自托管）
+
+Web 端采用 **React + TypeScript + Vite + Tailwind CSS** 前端工作台（[`web_app/`](./web_app)）+ **FastAPI** 控制面后端（[`web_server/`](./web_server)），完整对齐桌面端三栏创作体验：支持网页内 Google OAuth 绑定、免开 Colab 网页一键唤醒部署（SSE 实时日志 + 后台常驻 WebSocket 保活，关标签页不断线）、透明安全代理免 CORS、四大旗舰工作台与成片自动落盘。
+
+#### 方式一：Docker Compose 一键启动（推荐用于个人服务器 / NAS / 本机）
+
+```bash
+# 个人服务器暴露访问时强烈建议配置登录门禁密码
+EASYCOLAB_WEB_PASSWORD="your-strong-password" docker compose up -d --build
+```
+
+启动后在浏览器访问 `http://<你的IP或localhost>:8765`；所有配置、Google OAuth 凭证与生成作品持久化保存于 `./web_data/` 目录。
+
+#### 方式二：本机脚本直接启动
+
+```bash
+./run_web.sh
+```
+
+默认仅监听 `127.0.0.1:8765`（本机免密直入）；如需局域网或公网访问，可指定 `EASYCOLAB_HOST=0.0.0.0 EASYCOLAB_WEB_PASSWORD="your-password" ./run_web.sh`。
+
+---
+
 ### iOS / iPadOS 客户端（开源源码自编译 & 侧载 `.ipa`）
 
 iOS / iPadOS 端采用纯原生 SwiftUI 构建（源码位于 [`ios_app/`](./ios_app)），内置零 Python 依赖的纯 Swift 云端唤醒桥接引擎，支持一键 Google OAuth 授权唤醒 G4 (96GB) 实例、锁屏/切后台推理进度自动同步、高清有声 MP4 与 PNG 自动存入系统相册、自定义 HuggingFace 仓库导入以及云端闲置自动休眠保护。

@@ -73,3 +73,9 @@ models/
 *.wav
 *.gguf
 *.safetensors
+
+# Web Platform build & local data
+web_app/node_modules/
+web_app/dist/
+web_data/
+.web_session_secret

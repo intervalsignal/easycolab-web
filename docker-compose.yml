@@ -1,0 +1,23 @@
+services:
+  easycolab-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: easycolab-web
+    restart: unless-stopped
+    ports:
+      - "${EASYCOLAB_PORT:-8765}:8765"
+    environment:
+      - EASYCOLAB_HOST=0.0.0.0
+      - EASYCOLAB_PORT=8765
+      - EASYCOLAB_DATA_DIR=/data
+      - EASYCOLAB_MEDIA_DIR=/data/media
+      # Strongly recommended when exposing on LAN / VPS / public server:
+      - EASYCOLAB_WEB_PASSWORD=${EASYCOLAB_WEB_PASSWORD:-}
+      # Optional proxy passthrough for Google OAuth / Colab API / HuggingFace:
+      - HTTP_PROXY=${HTTP_PROXY:-}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - NO_PROXY=${NO_PROXY:-localhost,127.0.0.1}
+    volumes:
+      # Persists settings.json, Google OAuth token.json (/data/colab-cli), and auto-saved media (/data/media)
+      - ./web_data:/data
